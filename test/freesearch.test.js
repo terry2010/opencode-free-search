@@ -35,6 +35,7 @@ before(async () => {
   base = `http://127.0.0.1:${server.address().port}`;
   // env must precede the first core import — endpoint constants are captured at module load
   process.env.FS_ANYSEARCH_URL = `${base}/anysearch`;
+  for (const v of ["FS_DDG_HTML_URL","FS_DDG_LITE_URL","FS_EXA_MCP_URL","FS_EXA_URL","FS_KEENABLE_MCP_URL","FS_KEENABLE_URL","FS_FIRECRAWL_URL","FS_PARALLEL_MCP_URL","FS_PARALLEL_URL","FS_TINYFISH_MCP_URL","FS_TINYFISH_URL","FS_YOUCOM_FREE_URL","FS_YOUCOM_URL","FS_TAVILY_URL"]) process.env[v] = `${base}/junk-${v.toLowerCase()}`;
   process.env.FS_BING_URL = `${base}/bing-dead`; // bing must fail fast if the chain wrongly consults it
   for (const v of ["HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy", "ALL_PROXY"]) delete process.env[v];
 
@@ -101,3 +102,71 @@ test('engine "all": fan-out output has consensus section and per-engine breakdow
   assert.ok(out.content.includes("Per-engine:"), `breakdown missing:\n${out.content.slice(0, 300)}`);
   assert.ok(/- anysearch: \d+ results/.test(out.content), `engine line missing:\n${out.content.slice(-300)}`);
 });
+
+// ── provider execute + probe coverage (offline) ─────────────────────────────
+async function setupCapturing() {
+  const { FreeSearchPlugin } = await import("../packages/opencode/index.js");
+  const providers = [];
+  const toolsCaptured = [];
+  const ctx = {
+    options: { cacheTtlSeconds: 0, chain: ["anysearch"] },
+    websearch: { transform: async (fn) => fn({ add: (p) => providers.push(p), default: { set: () => {} } }) },
+    tool: { transform: async (fn) => fn({ add: (t) => toolsCaptured.push(t) }) },
+    event: { emit: () => ({ catch: () => {} }) },
+  };
+  await FreeSearchPlugin.setup(ctx);
+  return { providers, toolsCaptured };
+}
+
+test("provider execute returns host-schema results (url/content/time struct)", async () => {
+  const { providers } = await setupCapturing();
+  const provider = providers.find((p) => p.id === "free-search");
+  assert.ok(provider, "provider registered");
+  const results = await provider.execute({ query: "opencode" }, { signal: undefined });
+  assert.ok(Array.isArray(results) && results.length >= 1);
+  assert.ok(results[0].url.startsWith("http"));
+  assert.equal(typeof results[0].content, "string");
+  assert.equal(typeof results[0].time, "object", "time struct always present");
+}, 30000);
+
+test("provider execute error path: warns and rethrows on bad query", async () => {
+  const { providers } = await setupCapturing();
+  const provider = providers.find((p) => p.id === "free-search");
+  await assert.rejects(provider.execute({ query: "" }, { signal: undefined }));
+});
+
+test("setDefault true registers provider as default", async () => {
+  const { FreeSearchPlugin } = await import("../packages/opencode/index.js");
+  let defaulted = null;
+  const ctx = {
+    options: { setDefault: true },
+    websearch: { transform: async (fn) => fn({ add: () => {}, default: { set: (id) => { defaulted = id; } } }) },
+    tool: { transform: async (fn) => fn({ add: () => {} }) },
+    event: { emit: () => ({ catch: () => {} }) },
+  };
+  await FreeSearchPlugin.setup(ctx);
+  assert.equal(defaulted, "free-search");
+});
+
+test("free_search_test probe: single engine ok line", async () => {
+  const { toolsCaptured } = await setupCapturing();
+  const probe = toolsCaptured.find((t) => (t.name ?? t.id) === "free_search_test");
+  const out = await probe.execute({ engine: "anysearch" });
+  assert.equal(typeof out.content, "string");
+  assert.match(out.content, /anysearch/);
+}, 30000);
+
+test("free_search_test probe: unpinned run stays offline and reports per-engine lines", async () => {
+  const { toolsCaptured } = await setupCapturing();
+  const probe = toolsCaptured.find((t) => (t.name ?? t.id) === "free_search_test");
+  const out = await probe.execute({});
+  assert.equal(typeof out.content, "string");
+  assert.match(out.content, /Engine test/);
+}, 60000);
+
+test("free_search_test probe: dead engine reports failure line", async () => {
+  const { toolsCaptured } = await setupCapturing();
+  const probe = toolsCaptured.find((t) => (t.name ?? t.id) === "free_search_test");
+  const out = await probe.execute({ engine: "bing" });
+  assert.match(out.content, /bing.*(failed|skipped)/);
+}, 30000);

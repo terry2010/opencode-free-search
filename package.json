@@ -3,11 +3,10 @@
   "private": true,
   "type": "module",
   "workspaces": [
-    "packages/core",
     "packages/opencode"
   ],
   "scripts": {
-    "test": "node --test test/unit.test.js test/scheduler.test.js test/engines.test.js test/keyed-engines.test.js test/coverage.test.js test/coverage2.test.js test/coverage3.test.js test/coverage4.test.js test/coverage5.test.js test/proxy.test.js test/timerange.test.js test/errormatrix.test.js test/dispatch.test.js test/cooldown.test.js test/transport.test.js test/freesearch.test.js test/fanout.test.js",
+    "test": "node --test test/freesearch.test.js",
     "test:acceptance": "node --test test/acceptance.test.js",
     "coverage": "node scripts/coverage-check.mjs 90",
     "verify": "node scripts/verify.mjs",

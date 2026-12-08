@@ -1,6 +1,6 @@
 {
   "name": "opencode-free-search",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Keyless multi-engine web search provider for OpenCode v2 with failure-aware fallback",
   "type": "module",
   "main": "./index.js",
@@ -22,11 +22,17 @@
     "web-search",
     "search-engine",
     "keyless",
-    "multi-engine"
+    "no-api-key",
+    "multi-engine",
+    "ai-agent",
+    "coding-agent",
+    "llm",
+    "fallback"
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/terry2010/opencode-free-search.git",
-    "directory": "packages/opencode"
-  }
+    "url": "git+https://github.com/terry2010/opencode-free-search.git"
+  },
+  "homepage": "https://github.com/terry2010/opencode-free-search",
+  "bugs": "https://github.com/terry2010/opencode-free-search/issues"
 }

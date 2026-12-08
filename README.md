@@ -1,0 +1,73 @@
+# opencode-free-search
+
+**Keyless multi-engine web search for [OpenCode](https://opencode.ai) — 25 free engines, no API keys, failure-aware fallback.**
+
+Routes OpenCode's built-in websearch through a resilient multi-engine chain and gives your agent explicit search tools with engine pinning and cross-engine consensus fan-out. Thin adapter over [free-search-core](https://github.com/terry2010/free-search-core).
+
+[![npm](https://img.shields.io/npm/v/opencode-free-search)](https://www.npmjs.com/package/opencode-free-search)
+[![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![core](https://img.shields.io/badge/core-free--search--core-blue)](https://www.npmjs.com/package/free-search-core)
+
+## Why?
+
+OpenCode's search deserves better than a single point of failure. Every free engine has bad days — bot-walls, quota exhaustion, regional blocks. This plugin chains 25 of them with per-failure-class cooldown memory: when Bing empties out or DuckDuckGo walls you, the chain moves on and *remembers* — no re-tuition every search.
+
+## Install
+
+```jsonc
+// opencode.json
+{
+  "plugins": [
+    {
+      "package": "opencode-free-search",
+      "options": {
+        "setDefault": true,
+        "chain": ["bing", "exa", "anysearch", "keenable", "parallel", "tinyfish", "tavily"]
+      }
+    }
+  ]
+}
+```
+
+## What you get
+
+**1. A websearch provider** — OpenCode's native `websearch` is served by the fallback chain. Set `setDefault: true` to make it the default.
+
+**2. `free_search` tool** — explicit search your agent can call:
+
+| arg | effect |
+|---|---|
+| `query` (required) | passed verbatim — no rewriting, no operator injection |
+| `engine` | pin one engine (`bing`, `exa`, ...) or `"all"` for parallel fan-out |
+| `maxResults` | 1–30 |
+
+Every result is annotated with the engine that actually served it — full observability, no guessing.
+
+**3. `free_search_test` probe** — live health check: which engines work in *your* network right now, latency and failure class per engine.
+
+## Fan-out mode
+
+`engine: "all"` queries every healthy engine in parallel, dedupes by URL, ranks by **cross-engine consensus** — results corroborated by multiple engines float up. Per-engine breakdown included. Superb for verification and high-stakes queries; note it burns one round of every anonymous quota per call.
+
+## Options
+
+| key | default | effect |
+|---|---|---|
+| `setDefault` | false | make free-search the default websearch provider |
+| `chain` | built-in order | engine fallback order |
+| `disabledEngines` | [] | engines to never use |
+| `keys` | {} | API keys for keyed engines (zhihu, baidu, bocha, zhipu, ...) |
+| `lang` | en | language/region profile |
+| `cacheTtlSeconds` | 900 | result cache |
+
+## The family
+
+[free-search-core](https://github.com/terry2010/free-search-core) — shared engine layer · [pi-free-search](https://github.com/terry2010/pi-free-search) — pi coding agent · [free-search](https://github.com/terry2010/free-search) — CLI + MCP server
+
+## Quality
+
+Offline contract tests + live acceptance suite (A1–A9) booting a real OpenCode server against real engines — schema validation, chinese-language queries, hostile-query resilience, model-driven tool use. 100% line coverage on the adapter.
+
+## License
+
+MIT — derived from [dsh-free-search](https://www.npmjs.com/package/dsh-free-search) by dshtoo, original copyright retained.

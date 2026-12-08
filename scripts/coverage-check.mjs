@@ -6,7 +6,7 @@ const threshold = Number(process.argv[2] ?? 90);
 
 let out;
 try {
-  out = execSync("node --test --experimental-test-coverage test/unit.test.js test/scheduler.test.js test/engines.test.js test/keyed-engines.test.js test/coverage.test.js test/coverage2.test.js test/coverage3.test.js test/coverage4.test.js test/coverage5.test.js test/proxy.test.js test/timerange.test.js test/errormatrix.test.js test/dispatch.test.js test/cooldown.test.js test/transport.test.js test/freesearch.test.js test/fanout.test.js 2>/dev/null", {
+  out = execSync("node --test --experimental-test-coverage test/freesearch.test.js 2>/dev/null", {
     encoding: "utf8",
     maxBuffer: 32 * 1024 * 1024,
     cwd: new URL("..", import.meta.url).pathname,

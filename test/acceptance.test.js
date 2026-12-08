@@ -206,7 +206,7 @@ test("A7: CLI — model uses free_search with an explicit engine pin", { skip: p
 // NOTE: each fan-out burns one round of every anonymous engine's quota.
 
 test("A8: fan-out real engines — english query", async () => {
-  const { createScheduler, normalizeConfig } = await import("../packages/core/index.js");
+  const { createScheduler, normalizeConfig } = await import("free-search-core");
   const cfg = normalizeConfig({ cacheTtlSeconds: 0 });
   const scheduler = createScheduler({ logger: { warn: () => {} } });
   const out = await scheduler.searchAll({ query: "awesome-opencode-market opencode plugin market", cfg });
@@ -225,7 +225,7 @@ test("A8: fan-out real engines — english query", async () => {
 }, SEARCH_TIMEOUT_MS);
 
 test("A9: fan-out real engines — mixed chinese query", async () => {
-  const { createScheduler, normalizeConfig } = await import("../packages/core/index.js");
+  const { createScheduler, normalizeConfig } = await import("free-search-core");
   const cfg = normalizeConfig({ cacheTtlSeconds: 0 });
   const scheduler = createScheduler({ logger: { warn: () => {} } });
   const out = await scheduler.searchAll({ query: "opencode 插件 市场 awesome-opencode-market", cfg });
