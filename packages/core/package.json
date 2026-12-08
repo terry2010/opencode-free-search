@@ -1,0 +1,30 @@
+{
+  "name": "free-search-core",
+  "version": "0.1.0",
+  "description": "Host-agnostic keyless multi-engine web search with failure-aware fallback (ported from dsh-free-search, MIT)",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "index.js",
+    "lib/",
+    "LICENSE",
+    "README.md"
+  ],
+  "keywords": [
+    "web-search",
+    "search-engine",
+    "keyless",
+    "fallback",
+    "bing",
+    "duckduckgo",
+    "multi-engine",
+    "mcp"
+  ]
+}

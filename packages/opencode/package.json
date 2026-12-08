@@ -1,0 +1,27 @@
+{
+  "name": "opencode-free-search",
+  "version": "0.1.0",
+  "description": "Keyless multi-engine web search provider for OpenCode v2 with failure-aware fallback",
+  "type": "module",
+  "main": "./index.js",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "free-search-core": "0.1.0"
+  },
+  "files": [
+    "index.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "web-search",
+    "search-engine",
+    "keyless",
+    "multi-engine"
+  ]
+}

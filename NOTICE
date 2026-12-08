@@ -1,0 +1,16 @@
+free-search-core / opencode-free-search
+=======================================
+
+This project contains code ported from dsh-free-search:
+
+  https://github.com/DDDMUC/dsh-free-search
+  Copyright (c) 2026 dsh-free-search contributors
+  MIT License
+
+Vendored files carry the porting notice in their header comments. The HTML SERP
+engine family (lib/serp_engines.js) was contributed to dsh-free-search by
+taohaoran01-bit via PR #99 under the project's MIT license.
+
+The TinyFish engine (packages/core/lib/engines/tinyfish.js) implements the
+keyless access mode after OpenCode's own implementation (MIT,
+Copyright (c) 2025 opencode): https://github.com/anomalyco/opencode
