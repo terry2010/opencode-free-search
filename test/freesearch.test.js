@@ -170,3 +170,27 @@ test("free_search_test probe: dead engine reports failure line", async () => {
   const out = await probe.execute({ engine: "bing" });
   assert.match(out.content, /bing.*(failed|skipped)/);
 }, 30000);
+
+// ---------- free_fetch ----------
+
+function freeFetch() {
+  return tools.find((t) => (t.name ?? t.id) === "free_fetch");
+}
+
+test("free_fetch registration: url required, schema under input", () => {
+  const tool = freeFetch();
+  assert.ok(tool, "free_fetch registered");
+  assert.deepEqual(tool.input.required, ["url"]);
+  assert.ok(tool.input.properties.maxChars);
+});
+
+test("free_fetch missing url throws", async () => {
+  await assert.rejects(freeFetch().execute({}), /url is required/);
+});
+
+test("free_fetch extracts content from html endpoint", async () => {
+  const out = await freeFetch().execute({ url: `${base}/anysearch` });
+  assert.ok(typeof out.content === "string");
+  assert.match(out.content, /^Fetched: /);
+  assert.ok(out.content.length > 50, "extracted content present");
+});

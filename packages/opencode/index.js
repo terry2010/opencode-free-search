@@ -1,7 +1,7 @@
 // opencode-free-search — OpenCode v2 plugin adapter for free-search-core.
 // Registers one umbrella websearch provider whose internals run a multi-engine,
 // failure-aware fallback chain. Zero dependencies beyond free-search-core.
-import { createScheduler, normalizeConfig } from "free-search-core";
+import { createScheduler, normalizeConfig, fetchPage } from "free-search-core";
 
 const PROVIDER_ID = "free-search";
 
@@ -148,6 +148,27 @@ export const FreeSearchPlugin = {
           ];
           if (result.sources.length === 0) lines.push("(no results)");
           return { content: lines.join("\n") };
+        },
+      });
+
+      editor.add({
+        name: "free_fetch",
+        description:
+          "Fetch a web page and return its main content as clean markdown — read the actual page behind a search result. " +
+          "Zero-config, no API key. Use after free_search when the snippet is not enough.",
+        input: {
+          type: "object",
+          properties: {
+            url: { type: "string", description: "http(s) URL to fetch" },
+            maxChars: { type: "number", description: "Cap extracted content length, default 20000." },
+          },
+          required: ["url"],
+        },
+        async execute(args) {
+          const url = typeof args?.url === "string" ? args.url.trim() : "";
+          if (!url) throw new Error("url is required");
+          const page = await fetchPage({ url, maxChars: typeof args?.maxChars === "number" ? args.maxChars : undefined });
+          return { content: `Fetched: ${page.finalUrl} (${page.chars} chars${page.truncated ? ", truncated" : ""})\n\n${page.text}` };
         },
       });
     });
