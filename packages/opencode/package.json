@@ -1,6 +1,6 @@
 {
   "name": "opencode-free-search",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Keyless multi-engine web search provider for OpenCode v2 with failure-aware fallback",
   "type": "module",
   "main": "./index.js",

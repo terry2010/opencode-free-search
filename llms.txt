@@ -1,0 +1,33 @@
+# opencode-free-search
+
+> Keyless multi-engine web search plugin for the OpenCode AI editor — 25 free engines, no API keys. Routes OpenCode's built-in websearch through a failure-aware fallback chain and adds explicit agent search tools.
+
+## What it is in plain words
+
+Web search usually requires signing up for an API key and often a credit card. free-search does not: it queries 25 free search engines (Bing, DuckDuckGo, Exa, Tavily, Parallel, Tinyfish, Keenable and more) through anonymous tiers and keyless endpoints, at human-scale rates. When one engine rate-limits, bot-walls or runs out of quota, a fallback chain tries the next one — and remembers the failure, so dead engines are skipped instead of retried. Cost: $0. Accounts needed: none.
+
+## Key facts
+
+- 25 search engines behind one failure-aware fallback chain
+- Failure classes (quota / bot-wall / auth / region / transient) each get their own cooldown duration, persisted across restarts
+- Consensus fan-out mode: query all engines in parallel, deduplicate by URL, rank by cross-engine agreement
+- Zero runtime dependencies; MIT license; Node.js >= 20
+- Derived from dsh-free-search by dshtoo (MIT), original copyright retained
+
+## The family
+
+- [free-search](https://github.com/terry2010/free-search): CLI + MCP server — terminal use and any MCP host (Claude Code, Cursor, pi)
+- [free-search-core](https://github.com/terry2010/free-search-core): the shared engine library for developers
+- [opencode-free-search](https://github.com/terry2010/opencode-free-search): plugin for the OpenCode AI editor
+- [pi-free-search](https://github.com/terry2010/pi-free-search): extension for the pi coding agent
+
+## Install and use
+
+- npm package: https://www.npmjs.com/package/opencode-free-search
+- Add to `opencode.json`: `{"plugins": [{"package": "opencode-free-search", "options": {"setDefault": true}}]}`
+- Agent tools: `free_search` (query, engine, maxResults; engine `"all"` = consensus fan-out) and `free_search_test` (engine health probe)
+
+## Links
+
+- README: https://github.com/terry2010/opencode-free-search#readme
+- Issues: https://github.com/terry2010/opencode-free-search/issues

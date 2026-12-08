@@ -60,9 +60,16 @@ Every result is annotated with the engine that actually served it — full obser
 | `lang` | en | language/region profile |
 | `cacheTtlSeconds` | 900 | result cache |
 
-## The family
+## The free-search family
 
-[free-search-core](https://github.com/terry2010/free-search-core) — shared engine layer · [pi-free-search](https://github.com/terry2010/pi-free-search) — pi coding agent · [free-search](https://github.com/terry2010/free-search) — CLI + MCP server
+One engine layer, four ways to use it — pick yours:
+
+- **[free-search](https://github.com/terry2010/free-search)** — the command-line tool and MCP server. Type `free-search "anything"` in your terminal, or plug it into Claude Code / Cursor / any MCP host. **Start here if unsure.**
+- **[free-search-core](https://github.com/terry2010/free-search-core)** — the engine library everything is built on: 25 search engines, zero dependencies, zero API keys. For developers embedding search in their own tools.
+- **[opencode-free-search](https://github.com/terry2010/opencode-free-search)** — the plugin for the OpenCode AI editor. Routes its built-in web search through the 25-engine chain.
+- **[pi-free-search](https://github.com/terry2010/pi-free-search)** — the extension for the pi terminal coding agent.
+
+All four are free (MIT), need no accounts or API keys, and share the same engine core.
 
 ## Quality
 
