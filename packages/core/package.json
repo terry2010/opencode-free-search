@@ -1,6 +1,6 @@
 {
   "name": "free-search-core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Host-agnostic keyless multi-engine web search with failure-aware fallback (ported from dsh-free-search, MIT)",
   "type": "module",
   "main": "./index.js",
@@ -26,5 +26,10 @@
     "duckduckgo",
     "multi-engine",
     "mcp"
-  ]
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/terry2010/opencode-free-search.git",
+    "directory": "packages/core"
+  }
 }
