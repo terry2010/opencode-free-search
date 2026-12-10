@@ -1,6 +1,6 @@
 {
   "name": "opencode-free-search",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Keyless multi-engine web search provider for OpenCode v2 with failure-aware fallback",
   "type": "module",
   "main": "./index.js",
@@ -20,14 +20,21 @@
     "opencode",
     "opencode-plugin",
     "web-search",
+    "search",
     "search-engine",
     "keyless",
     "no-api-key",
     "multi-engine",
+    "consensus",
+    "fetch",
     "ai-agent",
-    "coding-agent",
-    "llm",
-    "fallback"
+    "mcp",
+    "free",
+    "tavily-alternative",
+    "research",
+    "fallback",
+    "cli",
+    "search-api"
   ],
   "repository": {
     "type": "git",
