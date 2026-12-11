@@ -32,9 +32,7 @@ test("e2e setup registers websearch provider + free_* tool entries", async () =>
   assert.equal(ctx.captured.providers[0].id, "free-search");
   const toolNames = ctx.captured.tools.map((t) => t.name).sort();
   console.log("  [e2e] registered tools:", toolNames.join(", "));
-  assert.ok(toolNames.includes("free_search"), `free_search missing: ${toolNames}`);
-  assert.ok(toolNames.includes("free_fetch"), `free_fetch missing: ${toolNames}`);
-  assert.ok(toolNames.includes("free_search_test"), `free_search_test missing: ${toolNames}`);
+  assert.deepEqual(toolNames, ["free_fetch", "free_search", "free_search_test"], `tool roster: ${toolNames}`);
 });
 
 test("e2e websearch provider executes live, host-shaped results", { timeout: 90000 }, async () => {
