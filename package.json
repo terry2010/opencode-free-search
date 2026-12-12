@@ -12,6 +12,5 @@
     "verify": "node scripts/verify.mjs",
     "watch": "node scripts/watch.mjs"
   },
-  "description": "Free multi-engine web search: shared core + OpenCode/pi plugins + CLI/MCP entry",
-  "version": "None"
+  "description": "Free multi-engine web search: shared core + OpenCode/pi plugins + CLI/MCP entry"
 }

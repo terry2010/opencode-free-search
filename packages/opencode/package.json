@@ -1,6 +1,6 @@
 {
   "name": "opencode-free-search",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "Keyless multi-engine web search provider for OpenCode v2 with failure-aware fallback",
   "type": "module",
   "main": "./index.js",
@@ -14,7 +14,9 @@
   "files": [
     "index.js",
     "LICENSE",
-    "README.md"
+    "README.md",
+    "llms.txt",
+    "llms-install.md"
   ],
   "keywords": [
     "opencode",
@@ -34,13 +36,18 @@
     "research",
     "fallback",
     "cli",
-    "search-api"
+    "search-api",
+    "nodejs",
+    "javascript",
+    "claude-code",
+    "cursor",
+    "coding-agent"
   ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/terry2010/opencode-free-search.git"
   },
-  "homepage": "https://github.com/terry2010/opencode-free-search",
+  "homepage": "https://www.npmjs.com/package/opencode-free-search",
   "bugs": "https://github.com/terry2010/opencode-free-search/issues",
   "scripts": {
     "test:e2e": "node --test test/e2e.test.js"

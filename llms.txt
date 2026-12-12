@@ -1,33 +1,83 @@
 # opencode-free-search
 
-> Keyless multi-engine web search plugin for the OpenCode AI editor — 25 free engines, no API keys. Routes OpenCode's built-in websearch through a failure-aware fallback chain and adds explicit agent search tools.
+> Keyless multi-engine web search plugin for the OpenCode AI editor — 25 free engines, no API keys. Routes OpenCode's built-in websearch through a failure-aware fallback chain and adds explicit agent tools.
 
 ## What it is in plain words
 
 Web search usually requires signing up for an API key and often a credit card. free-search does not: it queries 25 free search engines (Bing, DuckDuckGo, Exa, Tavily, Parallel, Tinyfish, Keenable and more) through anonymous tiers and keyless endpoints, at human-scale rates. When one engine rate-limits, bot-walls or runs out of quota, a fallback chain tries the next one — and remembers the failure, so dead engines are skipped instead of retried. Cost: $0. Accounts needed: none.
 
+## Which package?
+
+This package is the **OpenCode-native** integration — it registers tools and a websearch provider inside the OpenCode process. Pick by host:
+
+- **OpenCode editor** → this package.
+- **Any MCP host** (Claude Code, Cursor, Codex, ...) → `@free-search/mcp` (canonical MCP shell — every family host plugin wraps it).
+- **Terminal / scripting** → `free-search` or `free-search-cli` (same `free-search` command, true twins).
+- **Kilo CLI** → `kilo-free-search`. **pi agent** → `pi-free-search`.
+- Tool names here are fixed `free_search`/`free_fetch`/`free_search_test` — unlike the MCP shells, they are NOT renamed by `FS_TOOL_*` env vars (native plugin contract).
+
+## Install
+
+```jsonc
+// opencode.json
+{
+  "plugins": [
+    {
+      "package": "opencode-free-search",
+      "options": {
+        "setDefault": true,
+        "chain": ["bing", "exa", "anysearch", "keenable", "parallel", "tinyfish", "tavily"]
+      }
+    }
+  ]
+}
+```
+
+Bare `"plugins": ["opencode-free-search"]` works too — default chain, default provider selection.
+
+## Tools
+
+- `free_search(query, engine?, maxResults?)` — `engine` pins one engine id (`bing`, `ddg`, `anysearch`, `exa`, `keenable`, `tavily`, `firecrawl`, `parallel`, `you`, `tinyfish`, `searxng`, `zhihu`, `baidu`, `doubao`, `aliyun`, `zhipu`, `bocha`, `metaso`) or `"all"` for parallel fan-out with cross-engine consensus ranking. Omit `engine` for the automatic fallback chain. `maxResults` 1–30, default 10.
+- `free_fetch(url, maxChars?)` — fetch a page, return clean markdown (default cap 20000 chars).
+- `free_search_test` — live probe: which engines work in your network right now, latency + failure class per engine.
+- Websearch provider — OpenCode's native `websearch` tool is served by the chain when `setDefault: true`.
+
+## Options
+
+| key | default | effect |
+|---|---|---|
+| `setDefault` | false | make free-search the default websearch provider |
+| `chain` | built-in order | engine fallback order |
+| `disabledEngines` | [] | engines to never use |
+| `keys` | {} | API keys for keyed engines (zhihu, baidu, bocha, zhipu, ...) |
+| `lang` | en | language/region profile |
+| `cacheTtlSeconds` | 900 | result cache |
+
 ## Key facts
 
-- 25 search engines behind one failure-aware fallback chain
-- Failure classes (quota / bot-wall / auth / region / transient) each get their own cooldown duration, persisted across restarts
-- Consensus fan-out mode: query all engines in parallel, deduplicate by URL, rank by cross-engine agreement
-- Zero runtime dependencies; MIT license; Node.js >= 20
-- Derived from dsh-free-search by dshtoo (MIT), original copyright retained
+- 25 keyless engines behind one failure-aware fallback chain; failure classes each get their own cooldown, persisted across restarts
+- Consensus fan-out (`engine:"all"`) merges duplicate URLs and ranks cross-engine agreement first — burns one round of every anonymous quota per call
+- Engine traffic honors `HTTP_PROXY`/`HTTPS_PROXY`/`NO_PROXY` (including lowercase) — works in proxied and CN-style networks
+- Zero runtime dependencies beyond `free-search-core@^0.2.0` (resolved at install time — floats on core minor releases by design)
+- Local debug log (JSONL evidence) honors the shared `~/.free-search/config.json` `{"debugLog": true}` toggle
+- MIT license; derived from dsh-free-search by dshtoo (MIT)
 
-## The family
+## Family links
 
-- [free-search](https://github.com/terry2010/free-search): CLI + MCP server — terminal use and any MCP host (Claude Code, Cursor, pi)
-- [free-search-core](https://github.com/terry2010/free-search-core): the shared engine library for developers
-- [opencode-free-search](https://github.com/terry2010/opencode-free-search): plugin for the OpenCode AI editor
-- [pi-free-search](https://github.com/terry2010/pi-free-search): extension for the pi coding agent
-
-## Install and use
-
-- npm package: https://www.npmjs.com/package/opencode-free-search
-- Add to `opencode.json`: `{"plugins": [{"package": "opencode-free-search", "options": {"setDefault": true}}]}`
-- Agent tools: `free_search` (query, engine, maxResults; engine `"all"` = consensus fan-out) and `free_search_test` (engine health probe)
+- https://github.com/terry2010/opencode-free-search — this repo
+- https://github.com/terry2010/free-search — flagship CLI + `--mcp` (also npm `free-search`)
+- https://github.com/terry2010/free-search-cli — CLI twin package
+- https://github.com/terry2010/free-web-search — CLI twin (web_* names)
+- https://github.com/terry2010/free-search-core — shared engine-chain library (single source of truth)
+- https://github.com/terry2010/free-search-mcp — canonical MCP shell `@free-search/mcp` (all family plugins wrap it)
+- https://github.com/terry2010/free-mcp-search — unscoped MCP shell alias
+- https://github.com/terry2010/websearch-mcp — `@websearch/mcp` / `@websearch/cli` web_* shells
+- https://github.com/terry2010/claude-free-search — flagship host plugin (Claude Code + Codex/Grok marketplaces)
+- https://github.com/terry2010/copilot-free-search · junie-free-search · cline-free-search · cursor-free-search · vibe-free-search — other host integrations
+- https://github.com/terry2010/kilo-free-search · pi-free-search — native in-process plugins
 
 ## Links
 
 - README: https://github.com/terry2010/opencode-free-search#readme
 - Issues: https://github.com/terry2010/opencode-free-search/issues
+- npm: https://www.npmjs.com/package/opencode-free-search

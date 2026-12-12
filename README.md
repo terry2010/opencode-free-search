@@ -2,7 +2,7 @@
 
 **Keyless multi-engine web search for [OpenCode](https://opencode.ai) — 25 free engines, no API keys, failure-aware fallback.**
 
-Routes OpenCode's built-in websearch through a resilient multi-engine chain and gives your agent explicit search tools with engine pinning and cross-engine consensus fan-out. Thin adapter over [free-search-core](https://github.com/terry2010/free-search-core).
+Routes OpenCode's built-in websearch through a resilient multi-engine chain and gives your agent explicit search tools with engine pinning and cross-engine consensus fan-out. Thin adapter over [free-search-core](https://www.npmjs.com/package/free-search-core).
 
 [![npm](https://img.shields.io/npm/v/opencode-free-search)](https://www.npmjs.com/package/opencode-free-search)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -29,6 +29,8 @@ OpenCode's search deserves better than a single point of failure. Every free eng
 }
 ```
 
+Bare `"plugins": ["opencode-free-search"]` also works — it just uses the default chain and leaves OpenCode's built-in provider selection alone.
+
 ## What you get
 
 **1. A websearch provider** — OpenCode's native `websearch` is served by the fallback chain. Set `setDefault: true` to make it the default.
@@ -43,7 +45,9 @@ OpenCode's search deserves better than a single point of failure. Every free eng
 
 Every result is annotated with the engine that actually served it — full observability, no guessing.
 
-**3. `free_search_test` probe** — live health check: which engines work in *your* network right now, latency and failure class per engine.
+**3. `free_fetch` tool** — fetch any web page and get its main content as clean markdown. Zero-config companion to `free_search`: search finds the candidates, `free_fetch` reads the actual page. Useful when the snippet is not enough.
+
+**4. `free_search_test` probe** — live health check: which engines work in *your* network right now, latency and failure class per engine.
 
 ## Fan-out mode
 
@@ -62,14 +66,17 @@ Every result is annotated with the engine that actually served it — full obser
 
 ## The free-search family
 
-One engine layer, four ways to use it — pick yours:
+One engine layer, many ways to use it — pick yours:
 
-- **[free-search](https://github.com/terry2010/free-search)** — the command-line tool and MCP server. Type `free-search "anything"` in your terminal, or plug it into Claude Code / Cursor / any MCP host. **Start here if unsure.**
-- **[free-search-core](https://github.com/terry2010/free-search-core)** — the engine library everything is built on: 25 search engines, zero dependencies, zero API keys. For developers embedding search in their own tools.
-- **[opencode-free-search](https://github.com/terry2010/opencode-free-search)** — the plugin for the OpenCode AI editor. Routes its built-in web search through the 25-engine chain.
+- **[opencode-free-search](https://www.npmjs.com/package/opencode-free-search)** — this package, the OpenCode plugin.
+- **[free-search](https://www.npmjs.com/package/free-search)** — the command-line tool (`free-search "anything"`) and `--mcp` mode for any MCP host. **Start here if unsure.**
+- **[free-search-core](https://www.npmjs.com/package/free-search-core)** — the engine library everything is built on: 25 search engines, zero dependencies, zero API keys. For developers embedding search in their own tools.
+- **[@free-search/mcp](https://www.npmjs.com/package/@free-search/mcp)** — the canonical MCP shell; every family host plugin wraps it.
 - **[pi-free-search](https://github.com/terry2010/pi-free-search)** — the extension for the pi terminal coding agent.
+- **[kilo-free-search](https://www.npmjs.com/package/kilo-free-search)** — the native plugin for the Kilo CLI.
+- **[claude-free-search](https://github.com/terry2010/claude-free-search)** — the flagship plugin repo covering Claude Code and the Codex/Grok marketplaces; also the source format for the Cline, Copilot, Cursor, Junie and Vibe integrations.
 
-All four are free (MIT), need no accounts or API keys, and share the same engine core.
+All are free (MIT), need no accounts or API keys, and share the same engine core.
 
 ## Quality
 
