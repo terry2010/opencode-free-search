@@ -51,7 +51,7 @@ Every result is annotated with the engine that actually served it — full obser
 
 ## Fan-out mode
 
-`engine: "all"` queries every healthy engine in parallel, dedupes by URL, ranks by **cross-engine consensus** — results corroborated by multiple engines float up. Per-engine breakdown included. Superb for verification and high-stakes queries; note it burns one round of every anonymous quota per call.
+`engine: "all"` queries every healthy engine in parallel, dedupes by URL, ranks by **cross-engine consensus** — results several engines agree on float up. Per-engine breakdown included. Superb for high-stakes queries — but agreement is a prioritization signal, not proof: verify key claims by fetching the sources. Note it burns one round of every anonymous quota per call.
 
 ## Options
 
@@ -63,6 +63,10 @@ Every result is annotated with the engine that actually served it — full obser
 | `keys` | {} | API keys for keyed engines (zhihu, baidu, bocha, zhipu, ...) |
 | `lang` | en | language/region profile |
 | `cacheTtlSeconds` | 900 | result cache |
+
+## User configuration
+
+The shared user control file `~/.free-search/config.json` is the base layer — `chain`, `disabledEngines`, `searxngUrl`, `keys`, `blockedDomains`, `maxResults`, default `timeRange` — loaded once at startup. Explicit plugin options above win over the file; invalid entries are dropped. `FS_CONFIG` env overrides the path.
 
 ## The free-search family
 

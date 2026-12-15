@@ -1,7 +1,7 @@
 // opencode-free-search — OpenCode v2 plugin adapter for free-search-core.
 // Registers one umbrella websearch provider whose internals run a multi-engine,
 // failure-aware fallback chain. Zero dependencies beyond free-search-core.
-import { createScheduler, normalizeConfig, fetchPage } from "free-search-core";
+import { createScheduler, normalizeConfig, loadUserConfig, fetchPage } from "free-search-core";
 
 const PROVIDER_ID = "free-search";
 
@@ -23,7 +23,9 @@ export const FreeSearchPlugin = {
   id: "opencode-free-search",
   async setup(ctx) {
     const options = ctx.options ?? {};
-    const cfg = normalizeConfig(options);
+    // User control file ~/.free-search/config.json is the base layer;
+    // explicit host plugin options win over it.
+    const cfg = normalizeConfig({ ...loadUserConfig(), ...options });
     const scheduler = createScheduler({ logger: console });
 
     await ctx.websearch.transform((editor) => {
